@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  postgres:
+    container_name: postgres12
+    # Falls back to postgres:12-alpine if DEFAULT_POSTGRES_IMAGE is not set in a .env file
+    image: ${DEFAULT_POSTGRES_IMAGE:-postgres:12-alpine}
+    environment:
+      - POSTGRES_DB=employee_portal
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=password
+      - TZ=UTC
+      - PGTZ=UTC
+    volumes:
+      - postgres_local:/var/lib/postgresql/data
+      # Falls back to local directory if env var is missing
+      - ./postgres/init:/docker-entrypoint-initdb.d/
+    ports:
+      - "5436:5432" # Maps your host machine's 5436 port to container's internal 5432 port
+
+volumes:
+  postgres_local: {}

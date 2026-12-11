@@ -1,0 +1,64 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+html,
+body,
+#app {
+  font-family: 'Inter', sans-serif;
+}
+:root {
+  --app-header-height: 72px;
+  --app-sidebar-width: 254px;
+  --app-sidebar-rail-width: 72px;
+
+  --app-border-radius: 8px;
+
+  --app-primary-color: #3b9797;
+  --app-primary-light: #70bbbb;
+  --app-primary-sheer: rgba(59, 151, 151, 0.12);
+
+  --app-text-muted: #7d8896;
+
+  --app-border-color: rgba(var(--v-theme-on-surface), 0.12);
+
+  --app-surface-background: rgb(var(--v-theme-surface));
+  --app-card-shadow: 0 4px 18px rgba(31, 50, 70, 0.04);
+  --app-hover-background: rgba(var(--v-theme-on-surface), 0.05);
+  --employee-row-height: 92px;
+}
+.app-card {
+  border: 1px solid var(--app-border-color);
+  border-radius: var(--app-border-radius);
+  background: var(--app-surface-background);
+  box-shadow: var(--app-card-shadow);
+}
+
+.text-muted {
+  color: var(--app-text-muted);
+}
+
+.font-semibold {
+  font-weight: 600;
+}
+
+.font-bold {
+  font-weight: 700;
+}
+
+.text-small {
+  font-size: 13px;
+}
+
+.text-medium {
+  font-size: 14px;
+}
+
+/* <!-- color favs: b65b9f, DB5461, 009FB7--> */

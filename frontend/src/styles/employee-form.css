@@ -1,0 +1,37 @@
+.employee-form-layout {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 2fr)
+    minmax(320px, 1fr);
+  gap: 16px;
+  align-items: stretch;
+}
+
+.employee-form-layout__main,
+.employee-form-layout__sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+:deep(.page-content) {
+  border: none;
+  background: transparent;
+  padding: 0;
+}
+
+:deep(.v-input__details) {
+  min-height: 22px;
+  padding-top: 4px;
+}
+
+:deep(.v-messages__message) {
+  font-size: 12px;
+}
+
+@media (max-width: 960px) {
+  .employee-form-layout {
+    grid-template-columns: 1fr;
+  }
+}

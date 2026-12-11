@@ -1,0 +1,26 @@
+[
+  {
+    "code": "VACATION",
+    "description": "Vacation"
+  },
+  {
+    "code": "SICK_LEAVE",
+    "description": "Sick leave"
+  },
+  {
+    "code": "MEDICAL_LEAVE",
+    "description": "Medical leave"
+  },
+  {
+    "code": "MATERNITY_LEAVE",
+    "description": "Maternity leave"
+  },
+  {
+    "code": "PATERNITY_LEAVE",
+    "description": "Paternity leave"
+  },
+  {
+    "code": "OTHER",
+    "description": "Other"
+  }
+]

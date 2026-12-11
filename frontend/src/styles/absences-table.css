@@ -1,0 +1,342 @@
+.absences-table-card {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+  background: rgb(var(--v-theme-surface));
+  border: 1px solid rgba(var(--v-theme-on-surface), 0.06);
+  border-radius: 18px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.absences-table :deep(thead th),
+.absences-table :deep(tbody td) {
+  text-align: left !important;
+}
+
+.absences-table :deep(thead th:nth-child(5)),
+.absences-table :deep(tbody td:nth-child(5)),
+.absences-table :deep(thead th:nth-child(6)),
+.absences-table :deep(tbody td:nth-child(6)),
+.absences-table :deep(thead th:nth-child(7)),
+.absences-table :deep(tbody td:nth-child(7)) {
+  text-align: center !important;
+}
+
+.employee-column {
+  width: 24%;
+}
+
+.type-column {
+  width: 19%;
+}
+
+.date-column {
+  width: 13%;
+}
+
+.days-column {
+  width: 8%;
+}
+
+.status-column {
+  width: 11%;
+}
+
+.actions-header {
+  width: 100px;
+  white-space: nowrap;
+}
+
+.employee-cell {
+  display: flex;
+  align-items: center;
+
+  gap: 11px;
+
+  min-width: 0;
+}
+
+.employee-avatar {
+  width: 36px;
+  height: 36px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  border-radius: 10px;
+
+  background:
+    rgba(
+      var(--v-theme-primary),
+      0.09
+    );
+
+  color:
+    rgb(var(--v-theme-primary));
+
+  font-size: 11px;
+  font-weight: 700;
+
+  letter-spacing: 0.03em;
+}
+
+.employee-info {
+  display: flex;
+  flex-direction: column;
+
+  gap: 3px;
+
+  min-width: 0;
+}
+
+.employee-name {
+  overflow: hidden;
+
+  font-size: 13px;
+  font-weight: 600;
+
+  color:
+    rgba(
+      var(--v-theme-on-surface),
+      0.9
+    );
+
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.employee-number {
+  font-size: 10.5px;
+
+  color:
+    rgba(
+      var(--v-theme-on-surface),
+      0.42
+    );
+}
+
+
+.absence-type {
+  display: inline-flex;
+  align-items: center;
+
+  gap: 8px;
+
+  min-width: 0;
+
+  padding:
+    6px 9px;
+
+  border-radius: 9px;
+
+  background:
+    rgba(
+      var(--v-theme-primary),
+      0.045
+    );
+
+  color:
+    rgba(
+      var(--v-theme-on-surface),
+      0.72
+    );
+
+  font-size: 12px;
+  font-weight: 500;
+
+  white-space: nowrap;
+}
+
+.absence-type__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color:
+    rgba(
+      var(--v-theme-primary),
+      0.85
+    );
+}
+
+
+.date-value {
+  font-size: 13px;
+  font-weight: 500;
+
+  color:
+    rgba(
+      var(--v-theme-on-surface),
+      0.68
+    );
+
+  font-variant-numeric:
+    tabular-nums;
+}
+
+
+.days-value {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 30px;
+
+  font-size: 13px;
+  font-weight: 600;
+
+  color:
+    rgba(
+      var(--v-theme-on-surface),
+      0.7
+    );
+}
+
+.empty-value {
+  color:
+    rgba(
+      var(--v-theme-on-surface),
+      0.28
+    );
+}
+
+
+.absence-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 6px;
+
+  min-width: 78px;
+
+  padding:
+    5px 10px;
+
+  border-radius: 20px;
+
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.status-dot {
+  width: 6px;
+  height: 6px;
+
+  border-radius: 50%;
+
+  background: currentColor;
+}
+
+.absence-status.closed {
+  color:
+    rgb(var(--v-theme-success));
+
+  background:
+    rgba(
+      var(--v-theme-success),
+      0.1
+    );
+}
+
+.absence-status.ongoing {
+  color: #b7791f;
+
+  background:
+    rgba(
+      245,
+      158,
+      11,
+      0.1
+    );
+}
+
+
+.action-buttons {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 4px;
+}
+
+.action-buttons
+  :deep(.v-btn) {
+  width: 28px;
+  height: 28px;
+  min-width: 28px;
+
+  border-radius: 8px;
+}
+
+
+.table-state {
+  min-height: 300px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 14px;
+
+  color:
+    rgba(
+      var(--v-theme-on-surface),
+      0.55
+    );
+}
+
+.empty-state {
+  flex-direction: column;
+
+  text-align: center;
+}
+
+.empty-state__icon {
+  width: 58px;
+  height: 58px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 16px;
+
+  color:
+    rgb(var(--v-theme-primary));
+
+  background:
+    rgba(
+      var(--v-theme-primary),
+      0.07
+    );
+}
+
+.empty-title {
+  margin:
+    12px 0 6px;
+
+  font-size: 16px;
+  font-weight: 700;
+
+  color:
+    rgba(
+      var(--v-theme-on-surface),
+      0.82
+    );
+}
+
+.empty-description {
+  margin: 0;
+
+  font-size: 13px;
+
+  color:
+    rgba(
+      var(--v-theme-on-surface),
+      0.55
+    );
+}

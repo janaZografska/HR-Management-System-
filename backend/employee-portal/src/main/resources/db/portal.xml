@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+  <changeSet id="portal-001" author="Jana">
+    <sql>
+      CREATE TABLE core_user_roles (user_uuid UUID NOT NULL REFERENCES core_user(uuid), role VARCHAR(32) NOT NULL, PRIMARY KEY(user_uuid, role));
+      ALTER TABLE core_employee ADD COLUMN department VARCHAR(120), ADD COLUMN team VARCHAR(120), ADD COLUMN approver_uuid UUID REFERENCES core_employee(uuid);
+      CREATE UNIQUE INDEX uk_employee_user ON core_employee(user_uuid) WHERE user_uuid IS NOT NULL;
+      ALTER TABLE core_employee_info ADD COLUMN bachelor_completed BOOLEAN NOT NULL DEFAULT FALSE, ADD COLUMN master_completed BOOLEAN NOT NULL DEFAULT FALSE, ADD COLUMN phd_completed BOOLEAN NOT NULL DEFAULT FALSE;
+      UPDATE core_employee_info SET bachelor_completed = degree IN (1,2,3), master_completed = degree IN (2,3), phd_completed = degree = 3;
+      ALTER TABLE abs_absence ADD COLUMN manual_override BOOLEAN NOT NULL DEFAULT FALSE, ADD COLUMN adjustment_reason VARCHAR(1000), ADD COLUMN base_days INT, ADD COLUMN education_bonus INT, ADD COLUMN experience_bonus INT;
+      ALTER TABLE abs_absence_request ADD COLUMN revision_pending BOOLEAN NOT NULL DEFAULT FALSE, ADD COLUMN proposed_from_date DATE, ADD COLUMN proposed_to_date DATE, ADD COLUMN decision_comment VARCHAR(1000);
+      CREATE TABLE abs_request_allocation (request_uuid UUID NOT NULL REFERENCES abs_absence_request(uuid), absence_uuid UUID NOT NULL REFERENCES abs_absence(uuid), days INT NOT NULL, PRIMARY KEY(request_uuid, absence_uuid));
+      CREATE TABLE portal_settings (id INT PRIMARY KEY, company_name VARCHAR(150) NOT NULL, approval_policy VARCHAR(30) NOT NULL, base_days INT NOT NULL, experience_years INT NOT NULL, carryover_month INT NOT NULL, carryover_day INT NOT NULL, country_code VARCHAR(2) NOT NULL);
+      INSERT INTO portal_settings VALUES (1, 'HR Portal', 'MANAGER_OR_HR', 20, 5, 6, 30, 'MK');
+      CREATE TABLE portal_audit (id UUID PRIMARY KEY, actor VARCHAR(150) NOT NULL, action VARCHAR(100) NOT NULL, employee_uuid UUID, details TEXT NOT NULL, occurred_at TIMESTAMPTZ NOT NULL);
+      CREATE TABLE portal_notification (id UUID PRIMARY KEY, user_uuid UUID NOT NULL REFERENCES core_user(uuid), message VARCHAR(1000) NOT NULL, is_read BOOLEAN NOT NULL DEFAULT FALSE, occurred_at TIMESTAMPTZ NOT NULL);
+      CREATE INDEX idx_portal_notification_user ON portal_notification(user_uuid, occurred_at);
+    </sql>
+  </changeSet>
+  <changeSet id="portal-002-documents" author="Jana"><sql>
+    CREATE TABLE portal_agreement (id UUID PRIMARY KEY, employee_uuid UUID NOT NULL REFERENCES core_employee(uuid), title VARCHAR(200) NOT NULL, salary NUMERIC(14,2) NOT NULL, currency VARCHAR(3) NOT NULL, start_date DATE NOT NULL, end_date DATE, content TEXT NOT NULL, created_at TIMESTAMPTZ NOT NULL);
+    CREATE TABLE portal_template (id UUID PRIMARY KEY, name VARCHAR(200) NOT NULL, content TEXT NOT NULL);
+  </sql></changeSet>
+  <changeSet id="portal-003-photos" author="Jana"><sql>
+    CREATE TABLE portal_photo (employee_uuid UUID PRIMARY KEY REFERENCES core_employee(uuid), content_type VARCHAR(30) NOT NULL, data BYTEA NOT NULL);
+  </sql></changeSet>
+  <changeSet id="portal-004-preserve-legacy-allowances" author="Jana"><sql>
+    UPDATE abs_absence SET manual_override=TRUE, adjustment_reason=COALESCE(adjustment_reason,'Imported annual allowance retained. Use calculated allowance to enable automatic recalculation.') WHERE base_days IS NULL;
+  </sql></changeSet>
+</databaseChangeLog>
